@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeHarcadım — Landing + Admin
 
-## Getting Started
+Next.js (App Router) uygulaması: `NeHarcadım` mobil uygulamasının tanıtım sayfası,
+gizlilik politikası/kullanım koşulları ve mevcut Firebase projesine
+(`gider-takip-c8dac`) bağlı bir yönetici (admin) paneli.
 
-First, run the development server:
+## Geliştirme
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`http://localhost:3000` — landing sayfası
+`http://localhost:3000/admin/login` — yönetici girişi
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Firebase Admin SDK kurulumu (admin panel için gerekli)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Admin panel (kullanıcı listesi/rol yönetimi/hesap silme), mobil uygulamayla aynı
+Firebase projesine sunucu tarafından erişmek için bir **servis hesabı** (service
+account) kullanır. Bu anahtar gizlidir, asla commit edilmemeli veya paylaşılmamalıdır.
 
-## Learn More
+1. [Firebase Console](https://console.firebase.google.com) → `gider-takip-c8dac`
+   projesi → **Project settings** (dişli ikonu) → **Service accounts** sekmesi.
+2. **Generate new private key** butonuna tıkla → bir `.json` dosyası iner.
+3. Bu repodaki `.env.local.example` dosyasını `.env.local` olarak kopyala ve
+   indirdiğin JSON'daki değerlerle doldur:
+   - `project_id` → `FIREBASE_PROJECT_ID`
+   - `client_email` → `FIREBASE_CLIENT_EMAIL`
+   - `private_key` → `FIREBASE_PRIVATE_KEY` (satır sonlarını `\n` olarak, tırnak
+     içinde bırak — JSON'daki hali zaten böyledir, doğrudan kopyalayabilirsin)
+4. İndirdiğin `.json` dosyasını **sil veya güvenli bir yerde sakla** — repoya
+   eklemene gerek yok, `.env.local` zaten `.gitignore` içinde.
 
-To learn more about Next.js, take a look at the following resources:
+## Bir kullanıcıyı yönetici yapmak (ilk admin hesabı)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Panelde "Yönetici yap" butonunu kullanmak için önce en az bir yönetici hesabı
+gerekir. Mobil uygulamadan normal bir hesap oluşturduktan sonra, Firebase
+Console → Firestore Database → `users/{uid}` belgesinde `role` alanını elle
+`"admin"` yap. Bundan sonraki tüm rol değişiklikleri panel üzerinden yapılabilir.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Yapı
 
-## Deploy on Vercel
+- `src/app/(site)/` — herkese açık sayfalar: landing (`/`), `/gizlilik-politikasi`,
+  `/kullanim-kosullari`.
+- `src/app/admin/` — yönetici paneli. `/admin/login` herkese açık; `(protected)`
+  route grubu altındaki her şey `src/proxy.ts` (Next.js 16'da "Proxy", eski adıyla
+  Middleware) ve `src/lib/session.ts::verifyAdminSession()` ile korunur.
+- `src/app/api/admin/` — oturum ve kullanıcı yönetimi Route Handler'ları.
+- `src/lib/firebase-admin.ts` — sunucu-only Firebase Admin SDK istemcisi.
+- `src/lib/config.ts` — `APP_STORE_URL`, `CONTACT_EMAIL` gibi kolayca
+  değiştirilebilecek sabitler (uygulama App Store'a çıkınca `APP_STORE_URL`'i
+  güncelle).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Dağıtım (deploy)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel önerilir. Ortam değişkenlerini (`FIREBASE_PROJECT_ID`,
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`) proje ayarlarına eklemeyi unutma.

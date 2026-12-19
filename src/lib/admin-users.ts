@@ -42,26 +42,28 @@ export async function listAllUsersMerged(): Promise<AdminUserRow[]> {
     .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
 }
 
+// v2'ye geçmiş kullanıcının giderleri `transactions` altında ve kuruş cinsindendir;
+// geçmemiş olanınki hâlâ `expenses` altında ve TL cinsindendir.
 export async function getUserExpenseStats(uid: string): Promise<{ count: number; total: number }> {
-  const coll = getAdminDb().collection(`users/${uid}/expenses`);
-  const snap = await coll
+  const user = getAdminDb().doc(`users/${uid}`);
+  const migrated = (await user.collection('meta').doc('schema').get()).exists;
+  const source = migrated
+    ? user.collection('transactions').where('type', '==', 'expense')
+    : user.collection('expenses');
+  const snap = await source
     .aggregate({ count: AggregateField.count(), total: AggregateField.sum('amount') })
     .get();
-  const data = snap.data();
-  return { count: data.count, total: data.total ?? 0 };
+  const { count, total } = snap.data();
+  return { count, total: migrated ? (total ?? 0) / 100 : (total ?? 0) };
 }
 
 export async function setUserRole(uid: string, role: 'user' | 'admin'): Promise<void> {
   await getAdminDb().doc(`users/${uid}`).set({ role }, { merge: true });
 }
 
-// mobile/src/auth.ts::deleteAccount ile aynı temizliği sunucu tarafında yapar.
+// Profil belgesini ve altındaki bütün koleksiyonları siler, ardından auth hesabını kaldırır.
 export async function deleteUserAccount(uid: string): Promise<void> {
   const db = getAdminDb();
-  const expenseRefs = await db.collection(`users/${uid}/expenses`).listDocuments();
-  await Promise.all(expenseRefs.map((ref) => ref.delete()));
-  await db.doc(`users/${uid}/settings/limits`).delete().catch(() => {});
-  await db.doc(`users/${uid}/settings/categories`).delete().catch(() => {});
-  await db.doc(`users/${uid}`).delete().catch(() => {});
+  await db.recursiveDelete(db.doc(`users/${uid}`));
   await getAdminAuth().deleteUser(uid);
 }

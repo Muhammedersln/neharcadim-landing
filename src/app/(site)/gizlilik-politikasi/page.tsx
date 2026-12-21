@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Gizlilik Politikası" updated="10 Ağustos 2026">
+    <LegalPage title="Gizlilik Politikası" updated="21 Aralık 2026">
       <p>
         Bu gizlilik politikası, {APP_NAME} mobil uygulamasını (&quot;Uygulama&quot;)
         kullanırken hangi verilerin toplandığını, nasıl saklandığını ve haklarınızın
-        neler olduğunu açıklar. {APP_NAME}, kişisel harcamalarınızı takip etmenize
-        yardımcı olan bir bütçe/gider takip uygulamasıdır.
+        neler olduğunu açıklar. {APP_NAME}, gelir, gider, borç ve varlıklarınızı takip
+        etmenize yardımcı olan kişisel finans uygulamasıdır.
       </p>
 
       <LegalSection title="1. Topladığımız veriler">
@@ -26,17 +26,29 @@ export default function PrivacyPolicyPage() {
             tarafından saklanır. Şifrenizi biz görmeyiz veya saklamayız.
           </li>
           <li>
-            <strong>Harcama kayıtları:</strong> Girdiğiniz her harcama için tutar,
-            kategori, ödeme yöntemi (kredi/banka/nakit), tarih ve varsa eklediğiniz
-            not.
+            <strong>Finansal kayıtlar:</strong> Girdiğiniz gelir, gider ve
+            transferler (tutar, kategori, hesap, tarih, not, etiket, taksit),
+            tekrarlayan işlemler, hesaplarınız ve bakiyeleri, kredi kartı
+            bilgileri (limit, kesim ve son ödeme günü; kart numarası
+            istenmez), krediler ve kişisel borç/alacaklar, varlıklarınız
+            (döviz, altın, kripto, hisse, fon, gayrimenkul, araç vb. miktar ve
+            maliyetleri), günlük net varlık özetleri, birikim hedefleri,
+            harcama limitleri ve kategori ayarları.
           </li>
           <li>
-            <strong>Bütçe ayarları:</strong> Tanımladığınız kategori ve harcama
-            limitleri.
+            <strong>Fiş fotoğrafları:</strong> Bir işleme fiş fotoğrafı
+            eklemek isterseniz, izninizle kamera veya fotoğraf arşivinize
+            erişilir. Fotoğraflar yalnızca cihazınızda saklanır, sunucularımıza
+            yüklenmez.
+          </li>
+          <li>
+            <strong>Face ID:</strong> Uygulama kilidini açarsanız kimlik
+            doğrulaması tamamen iOS tarafından yapılır; yüz veya parmak izi
+            verisi uygulamaya ya da bize hiçbir zaman ulaşmaz.
           </li>
         </ul>
         <p>
-          Konum, kişi listesi, kamera/mikrofon gibi verilere erişmiyoruz ve
+          Konumunuza, kişi listenize veya mikrofonunuza erişmiyoruz ve
           reklam/analitik amaçlı hiçbir üçüncü taraf takip yazılımı
           kullanmıyoruz.
         </p>
@@ -44,43 +56,53 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="2. Verileriniz nerede ve nasıl saklanır">
         <p>
-          Hesabınızla giriş yaptığınızda verileriniz Google Firebase (Firestore)
-          altyapısında, yalnızca sizin erişebileceğiniz bir alanda saklanır.
-          Sunucu tarafı güvenlik kuralları, her kullanıcının yalnızca kendi
-          verisini okuyup yazabilmesini teknik olarak garanti eder — başka bir
-          kullanıcı hesabınızın verisine erişemez.
+          Kayıtlarınız önce cihazınıza yazılır, internet bağlantısı olduğunda
+          Google Firebase (Firestore) altyapısında yalnızca sizin
+          erişebileceğiniz bir alana yedeklenir. Sunucu tarafı güvenlik
+          kuralları, her kullanıcının yalnızca kendi verisini okuyup
+          yazabilmesini teknik olarak garanti eder.
         </p>
         <p>
-          Giriş yapmadan (misafir modunda) kullanırsanız, tüm veriler yalnızca
-          cihazınızda saklanır ve bizimle ya da başka bir sunucuyla
-          paylaşılmaz.
+          Uygulama kilidi ve &quot;tutarları gizle&quot; tercihleri yalnızca
+          cihazınızda tutulur. &quot;İşlemleri dışa aktar&quot; özelliğiyle
+          oluşturulan dosya cihazınızda hazırlanır ve yalnızca sizin
+          seçtiğiniz yere paylaşılır.
         </p>
       </LegalSection>
 
       <LegalSection title="3. Bildirimler">
         <p>
-          Günlük hatırlatma, gece özeti ve limit aşımı bildirimleri tamamen
-          cihazınız üzerinde, yerel olarak planlanır. Bildirim göndermek için
-          herhangi bir üçüncü taraf push-bildirim/takip servisi kullanılmaz.
+          Ödeme günü, limit aşımı, günlük hatırlatma ve gece özeti
+          bildirimleri tamamen cihazınız üzerinde, yerel olarak planlanır.
+          Bildirim göndermek için herhangi bir üçüncü taraf push-bildirim/takip
+          servisi kullanılmaz.
         </p>
       </LegalSection>
 
       <LegalSection title="4. Verilerin üçüncü taraflarla paylaşımı">
         <p>
           Verilerinizi satmıyoruz veya pazarlama amacıyla paylaşmıyoruz.
-          Uygulama, altyapı sağlayıcısı olarak yalnızca Google Firebase
-          (kimlik doğrulama ve veritabanı) kullanır; bu, verilerin
-          işlenmesini mümkün kılan teknik bir alt yüklenicidir, pazarlama
-          ortağı değildir.
+          Uygulama, altyapı sağlayıcısı olarak Google Firebase (kimlik
+          doğrulama ve veritabanı) kullanır; bu, verilerin işlenmesini mümkün
+          kılan teknik bir alt yüklenicidir, pazarlama ortağı değildir.
+        </p>
+        <p>
+          Döviz, altın ve kripto para fiyatları herkese açık fiyat
+          servislerinden (finans.truncgil.com ve CoinGecko) indirilir. Bu
+          istekler herkes için aynı genel fiyat listesini ister; hangi
+          varlıklara ne kadar sahip olduğunuz veya başka bir kişisel bilginiz
+          bu servislere gönderilmez. Servisler, her internet isteğinde olduğu
+          gibi cihazınızın IP adresini görebilir.
         </p>
       </LegalSection>
 
       <LegalSection title="5. Hesabınızı ve verilerinizi silme">
         <p>
           Uygulama içinden, Ayarlar ekranından tek işlemle hesabınızı
-          silebilirsiniz. Hesap silme işlemi; tüm harcama kayıtlarınızı, bütçe
-          limitlerinizi, kategori ayarlarınızı ve hesap profilinizi kalıcı
-          olarak ve geri döndürülemez şekilde siler. Bu işlem için güvenlik
+          silebilirsiniz. Hesap silme işlemi; tüm işlemlerinizi, hesaplarınızı,
+          borç ve varlık kayıtlarınızı, hedeflerinizi, limitlerinizi, kategori
+          ayarlarınızı ve hesap profilinizi kalıcı olarak ve geri döndürülemez
+          şekilde siler; cihazdaki fiş fotoğrafları da silinir. Bu işlem için güvenlik
           amacıyla şifrenizle yeniden doğrulama istenir.
         </p>
       </LegalSection>

@@ -61,7 +61,7 @@ const FAQ = [
   },
   {
     q: 'Verilerim nerede saklanıyor?',
-    a: 'Hesabınla giriş yaptığında verilerin güvenli Firebase sunucularında yalnızca senin erişebileceğin şekilde şifreli tutulur. Giriş yapmadan kullanırsan tüm veriler yalnızca cihazında saklanır.',
+    a: 'Hesabınla giriş yaptığında verilerin güvenli Firebase sunucularında yalnızca senin erişebileceğin şekilde şifreli tutulur. Kayıtların önce telefonuna yazılır, internet olmasa da uygulama çalışır. Fiş fotoğrafların hiçbir zaman telefonundan çıkmaz.',
   },
   {
     q: 'Hesabımı ve verilerimi tamamen silebilir miyim?',
